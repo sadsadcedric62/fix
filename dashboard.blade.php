@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
   <link rel="stylesheet" href="{{ asset('css/notification.css') }}">
   <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
@@ -375,74 +376,46 @@
 
               <!-- Issued Table -->
               <div class="issued-table-section">
-                <div class="table-header">
-                  <h4>Issued item list</h4>
-                  <a href="#">View all</a>
-                </div>
+              <div class="table-header">
+                <h4>Issued item list</h4>
+                <a href="#">View all</a>
+              </div>
                 <table class="issued-table">
-                  <thead>
-                    <tr>
-                      <th><input type="checkbox" /></th>
-                      <th>Property #</th>
-                      <th>Issued to</th>
-                      <th>Issued by</th>
-                      <th>Date Issued</th>
-                      <th>Item</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    @foreach($issuedItemsList as $item)
-                      <tr>
-                        <td><input type="checkbox" /></td>
-                        <td>{{ $item->property_no }}</td>
-                        <td>{{ $item->issued_to }}</td>
-                        <td>{{ $item->issued_by }}</td>
-                        <td>{{ \Carbon\Carbon::parse($item->issued_date)->format('F d, Y') }}</td>
-                        <td>{{ $item->item }}</td>
-                      </tr>
-                    @endforeach
-                  </tbody>
+                    <thead>
+                        <tr>
+                            <th>Serial #</th>
+                            <th>Issued to</th>
+                            <th>Issued by</th>
+                            <th>Date Issued</th>
+                            <th>Expected Return Date</th>
+                            <th>Item</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($issuedItemsList as $item)
+                        <tr>
+                            <td>{{ $item->serial_no }}</td>
+                            <td>{{ $item->issued_to }}</td>
+                            <td>{{ $item->issued_by }}</td>
+                            <td>{{ \Carbon\Carbon::parse($item->issued_date)->format('F d, Y') }}</td>
+                            <td>{{ \Carbon\Carbon::parse($item->return_date)->format('F d, Y') }}</td>
+                            <td>{{ $item->item }}</td>
+                            <td class="action-buttons-issued">
+                                <button class="action-btn-issued return-btn-issued" title="Return" data-id="{{ $item->issue_id }}">
+                                    <i class="fas fa-undo"></i>
+                                </button>
+                                <button class="action-btn-issued damaged-btn-issued" title="Damaged">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </button>
+                                <button class="action-btn-issued unserviceable-btn-issued" title="Unserviceable">
+                                    <i class="fas fa-times-circle"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
                 </table>
-              </div>
-            </div>
-
-            <!-- ===== RIGHT SECTION ===== -->
-            <div class="issued-right">
-              <div class="chart-card">
-                <canvas id="issuedItemsChart"></canvas>
-              </div>
-              <div class="summary-card">
-                <h4>Issuance Summary</h4>
-                <div class="summary-item"><span>Total issued items</span>
-                  <div class="progress">
-                    <div class="progress-bar" style="width: 60%"></div>
-                  </div>
-                </div>
-                <div class="summary-item"><span>Active issuances</span>
-                  <div class="progress">
-                    <div class="progress-bar" style="width: 5%"></div>
-                  </div>
-                </div>
-                <div class="summary-item"><span>Returned items</span>
-                  <div class="progress">
-                    <div class="progress-bar" style="width: 4%"></div>
-                  </div>
-                </div>
-                <div class="summary-item"><span>Overdue items</span>
-                  <div class="progress">
-                    <div class="progress-bar" style="width: 2%"></div>
-                  </div>
-                </div>
-                <div class="summary-item"><span>Permanent issuances</span>
-                  <div class="progress">
-                    <div class="progress-bar" style="width: 5%"></div>
-                  </div>
-                </div>
-                <div class="summary-item"><span>Pending issuances</span>
-                  <div class="progress">
-                    <div class="progress-bar" style="width: 2%"></div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -747,7 +720,7 @@
                     <input type="date" id="returnDate" name="return_date">
                   </div>
 
-                  <div class="form-buttons" style="margin-top:18px;">
+                  <div class="form-buttons" style="margin-top:18px; grid-column: 1 / -1;">
                       <button type="submit" class="save-btn">Save Form</button>
                       <button type="button" class="reset-btn" onclick="closeAddFormModal()">Cancel</button>
                   </div>
@@ -955,6 +928,9 @@
   <script src="{{ asset('js/chatbot.js') }}"></script>
   <script src="{{ asset('js/notification.js') }}"></script>
   <script src="{{ asset('js/profile.js') }}"></script>
+  <script src="{{ asset('js/return-item.js') }}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 </body>
 
 </html>
